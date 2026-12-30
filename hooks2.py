@@ -1,4 +1,4 @@
-"""대표 지시(2026-12-30 12:43) 범위의 변경: 서명·공유·저장 거절 안내·치던 셀 값. hooks.py 다음에 돈다.
+"""변경: 서명·공유·저장 거절 안내·치던 셀 값. hooks.py 다음에 돈다.
 생성된 Kotlin 만 고친다. 바꿀 자리가 없으면 멈춘다."""
 from pathlib import Path
 root = Path('android/generated')
