@@ -1,0 +1,64 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:9.1.0' }
+}
+apply plugin: 'com.android.application'
+if (!project.hasProperty('withNativeCore')) throw new GradleException('Use -PwithNativeCore=true')
+def rebuild = project.hasProperty('rebuildEngine')
+android {
+    namespace 'lib.editors.gbase'
+    compileSdk 36
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        applicationId 'com.camnemi.nomoreoffice'
+        minSdk 26
+        targetSdk 36
+        versionCode 4
+        versionName "0.4.0"
+        if (project.hasProperty('bundleOnly')) ndk { abiFilters 'arm64-v8a', 'x86_64' }
+        if(rebuild) {
+            externalNativeBuild.cmake {
+                arguments '-DANDROID_STL=c++_shared', "-DEDITORS_ENGINE_DIR=${file('D:/qa/nmo_android/eo/editors-engine').absolutePath}", "-DCORE_SOURCE_DIR=${file('D:/qa/nmo_android/eo/core').absolutePath}", "-DCORE_LIBS_DIR=${file('D:/qa/nmo_android/eo/build/out/core-android').absolutePath}"
+            }
+        }
+    }
+    if(rebuild) {
+        externalNativeBuild.cmake {
+            path file('D:/qa/nmo_android/eo/editors-android/libeditors/src/native/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+    def kp = new Properties()
+    file('D:/Hermes/_keys/nmo-play/key.properties').withInputStream { kp.load(it) }
+    signingConfigs { upload {
+        storeFile file(kp.storeFile)
+        storePassword kp.storePassword
+        keyAlias kp.keyAlias
+        keyPassword kp.keyPassword
+    } }
+    buildTypes.release { signingConfig signingConfigs.upload; minifyEnabled false; debuggable false }
+    sourceSets.main {
+        kotlin.srcDirs += ['generated/kotlin','D:/qa/nmo_android/eo/core/X2tConverter/build/Android/libx2t/src/main/java']
+        res.srcDirs += ['generated/resources','D:/qa/nmo_android/eo/editors-android/libgeditors/src/main/res']
+        jniLibs.srcDirs = ['D:/qa/nmo_android/eo/build/out/core-android']
+        assets.srcDirs += ['generated/assets']
+    }
+    packaging.jniLibs.keepDebugSymbols += ['**/*.so']
+    // APK 는 .so 를 압축해 넣는다(설치 때 풀림). AAB 는 스토어가 압축하므로 그대로 둔다.
+    packaging.jniLibs.useLegacyPackaging = !project.hasProperty('bundleOnly')
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    splits.abi {
+        enable !project.hasProperty('bundleOnly')
+        reset()
+        include 'arm64-v8a','x86_64'
+        universalApk false
+    }
+}
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.10.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
+}
+

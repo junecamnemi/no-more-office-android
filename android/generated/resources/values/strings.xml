@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf8'?>
+<resources>
+    <string-array name="editors_fill_textures">
+        <item>Canvas</item>
+        <item>Carton</item>
+        <item>Dark fabric</item>
+        <item>Grain</item>
+        <item>Granite</item>
+        <item>Grey paper</item>
+        <item>Knit</item>
+        <item>Leather</item>
+        <item>Brown paper</item>
+        <item>Papyrus</item>
+        <item>Wood</item>
+    </string-array>
+    <plurals name="editors_comments_replies">
+        <item quantity="one">%d reply</item>
+        <item quantity="other">%d replies</item>
+    </plurals>
+    <string name="editors_converting" translatable="false">Converting…</string>
+    <string name="editors_convert_success" translatable="false">Converted in %1$d ms (%2$d KB)</string>
+    <string name="editors_convert_failed" translatable="false">Conversion failed (x2t code %1$d)</string>
+    <plurals name="editors_coediting_others">
+        <item quantity="one">%d other person is in this document</item>
+        <item quantity="other">%d other people are in this document</item>
+    </plurals>
+    </resources>

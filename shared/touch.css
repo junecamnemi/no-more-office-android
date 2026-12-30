@@ -1,0 +1,6 @@
+:root { --nmo-ink: #10304b; --nmo-accent: #006a63; --nmo-target: 48px; }
+.nmo-tools { display:flex; gap:4px; overflow-x:auto; padding-block-end:env(safe-area-inset-bottom); }
+.nmo-tools button { min-width:var(--nmo-target); min-height:var(--nmo-target); color:var(--nmo-ink); }
+.nmo-tools [aria-pressed=true] { color:white; background:var(--nmo-accent); border-radius:12px; }
+.nmo-page { touch-action:pan-x pan-y pinch-zoom; }
+@media (min-width:800px) { .nmo-tools { gap:8px; justify-content:safe center; } }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="NmoTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#60D4C6</item>
+        <item name="colorSecondary">#60D4C6</item>
+        <item name="colorOnPrimary">#00201D</item>
+        <item name="colorOnSecondary">#00201D</item>
+    </style>
+</resources>
